@@ -21,6 +21,9 @@ class ScanButton extends StatelessWidget {
         final scanListProvider = Provider.of<ScanListProvider>(context, listen: false);
 
         scanListProvider.nouScan(barcodeScanRes);
+
+        String barcodeScanRes1 = 'geo:wef';
+        scanListProvider.nouScan(barcodeScanRes1);
       },
     );
   }

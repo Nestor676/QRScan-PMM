@@ -41,7 +41,7 @@ class ScanListProvider extends ChangeNotifier{
 
   esborraId(int id) async{
     final scans = await DBProvider.db.deleteById(id);
-    
+    this.scans = [];
     notifyListeners();
   }
 }

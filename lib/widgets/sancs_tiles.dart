@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ScanTiles extends StatelessWidget {
   final String tipus;
@@ -15,12 +15,37 @@ class ScanTiles extends StatelessWidget {
 
     return ListView.builder(
       itemCount: scans.length,
-      itemBuilder: (_,index) => ListTile(
-        leading: Icon(this.tipus == 'http' ? Icons.home_outlined : Icons.map_outlined),
-        title: Text(scans[index].valor),
-        subtitle: Text(scans[index].id.toString()),
-        trailing: Icon(Icons.keyboard_arrow_right, color: Colors.grey,),
-        onTap: () {},
+      itemBuilder: (_, index) => Dismissible(
+        key: UniqueKey(),
+        background: Container(
+          color: Colors.red,
+          child: Align(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Icon(Icons.delete_forever),
+            ),
+            alignment: Alignment.center,
+          ),
+        ),
+        onDismissed: (DismissDirection direccio) {
+          Provider.of<ScanListProvider>(context, listen: false).esborraId(scans[index].id!);
+        },
+        child: ListTile(
+          leading: Icon(
+            this.tipus == 'http'
+                ? Icons.home_outlined
+                : Icons.map_outlined,
+          ),
+          title: Text(scans[index].valor),
+          subtitle: Text(scans[index].id.toString()),
+          trailing: Icon(
+            Icons.keyboard_arrow_right,
+            color: Colors.grey,
+          ),
+          onTap: () {
+            launchUrl(context, scans[index]);
+          },
+        ),
       ),
     );
   }
