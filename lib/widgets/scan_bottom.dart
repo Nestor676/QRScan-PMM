@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:qr_scan/models/scan_model.dart';
-import 'package:qr_scan/providers/db_provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
 
 class ScanButton extends StatelessWidget {
@@ -16,14 +14,12 @@ class ScanButton extends StatelessWidget {
       ),
       onPressed: () {
         print('Botó polsat!');
-        String barcodeScanRes = 'http://paucasesnovescifp.cat';
-        
+        // String barcodeScanRes = 'http://paucasesnovescifp.cat';
+        String barcodeScanRes = 'geo:39.7253953,2.9146821';
+
         final scanListProvider = Provider.of<ScanListProvider>(context, listen: false);
 
         scanListProvider.nouScan(barcodeScanRes);
-
-        String barcodeScanRes1 = 'geo:wef';
-        scanListProvider.nouScan(barcodeScanRes1);
       },
     );
   }

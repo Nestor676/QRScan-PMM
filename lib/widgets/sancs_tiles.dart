@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scan/providers/scan_list_provider.dart';
+import 'package:qr_scan/utils/utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ScanTiles extends StatelessWidget {
@@ -43,7 +44,7 @@ class ScanTiles extends StatelessWidget {
             color: Colors.grey,
           ),
           onTap: () {
-            launchUrl(context, scans[index]);
+            launchUrlScan(context, scans[index]);
           },
         ),
       ),
